@@ -1,0 +1,54 @@
+digraph Clases {
+  graph [rankdir=BT, nodesep=0.6, ranksep=0.9, fontname="Helvetica", dpi=200];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  Producto [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFF8E1">
+    <tr><td><i>«abstract»</i></td></tr><tr><td><b><i>Producto</i></b></td></tr>
+    <tr><td align="left" border="1" sides="T">- nombre: str<br align="left"/>- valor: float<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="T">+ __init__(nombre, valor)<br align="left"/></td></tr></table>>];
+
+  ProductoControl [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#E8F5E9">
+    <tr><td><b>ProductoControl</b></td></tr>
+    <tr><td align="left" border="1" sides="T">- registro_ica: str<br align="left"/>- frecuencia_aplicacion: int<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="T">+ __init__(registro_ica, nombre,<br align="left"/>   frecuencia_aplicacion, valor)<br align="left"/></td></tr></table>>];
+
+  ControlPlagas [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#E8F5E9">
+    <tr><td><b>ControlPlagas</b></td></tr>
+    <tr><td align="left" border="1" sides="T">- periodo_carencia: int<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="T">+ __init__(..., periodo_carencia)<br align="left"/></td></tr></table>>];
+
+  ControlFertilizantes [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#E8F5E9">
+    <tr><td><b>ControlFertilizantes</b></td></tr>
+    <tr><td align="left" border="1" sides="T">- fecha_ultima_aplicacion: date<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="T">+ __init__(..., fecha_ultima_aplicacion)<br align="left"/></td></tr></table>>];
+
+  Antibiotico [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#E3F2FD">
+    <tr><td><b>Antibiotico</b></td></tr>
+    <tr><td align="left" border="1" sides="T">- dosis: float  {400..600 Kg}<br align="left"/>- tipo_animal: str<br align="left"/>  {Bovinos, Caprinos, Porcinos}<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="T">+ __init__(nombre, dosis, tipo_animal, precio)<br align="left"/>+ precio: float «property»<br align="left"/></td></tr></table>>];
+
+  Factura [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F3E5F5">
+    <tr><td><b>Factura</b></td></tr>
+    <tr><td align="left" border="1" sides="T">- fecha: date<br align="left"/>- productos: list[Producto]<br align="left"/>/ valor_total: float<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="T">+ agregar_producto(producto: Producto)<br align="left"/></td></tr></table>>];
+
+  Cliente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F3E5F5">
+    <tr><td><b>Cliente</b></td></tr>
+    <tr><td align="left" border="1" sides="T">- nombre: str<br align="left"/>- cedula: str<br align="left"/>- facturas: list[Factura]<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="T">+ agregar_factura(factura: Factura)<br align="left"/>+ total_compras(): float<br align="left"/></td></tr></table>>];
+
+  // Herencia
+  edge [arrowhead=empty, style=solid];
+  ControlPlagas -> ProductoControl;
+  ControlFertilizantes -> ProductoControl;
+  ProductoControl -> Producto;
+  Antibiotico -> Producto;
+
+  // Asociaciones
+  edge [arrowhead=none, dir=both];
+  Factura -> Producto [arrowtail=odiamond, arrowhead=vee, taillabel="0..*", headlabel="1..*", labeldistance=2.2, labelangle=25, label="  contiene", constraint=false];
+  Cliente -> Factura [arrowtail=diamond, arrowhead=vee, taillabel="1", headlabel="0..*", labeldistance=2.2, labelangle=35, label="  historial"];
+
+  {rank=same; Producto; Factura;}
+}

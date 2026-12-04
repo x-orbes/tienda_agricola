@@ -1,0 +1,37 @@
+test_agregar_objeto_que_no_es_factura (test.test_factura_cliente.TestCliente.test_agregar_objeto_que_no_es_factura) ... ok
+test_cliente_con_muchas_facturas (test.test_factura_cliente.TestCliente.test_cliente_con_muchas_facturas) ... ok
+test_cliente_sin_cedula (test.test_factura_cliente.TestCliente.test_cliente_sin_cedula) ... ok
+test_cliente_sin_nombre (test.test_factura_cliente.TestCliente.test_cliente_sin_nombre) ... ok
+test_crear_cliente (test.test_factura_cliente.TestCliente.test_crear_cliente) ... ok
+test_total_compras_cliente (test.test_factura_cliente.TestCliente.test_total_compras_cliente) ... ok
+test_agregar_objeto_que_no_es_producto (test.test_factura_cliente.TestFactura.test_agregar_objeto_que_no_es_producto) ... ok
+test_agregar_producto_actualiza_total (test.test_factura_cliente.TestFactura.test_agregar_producto_actualiza_total) ... ok
+test_crear_factura (test.test_factura_cliente.TestFactura.test_crear_factura) ... ok
+test_factura_sin_fecha (test.test_factura_cliente.TestFactura.test_factura_sin_fecha) ... ok
+test_factura_sin_productos (test.test_factura_cliente.TestFactura.test_factura_sin_productos) ... ok
+test_valor_total (test.test_factura_cliente.TestFactura.test_valor_total) ... ok
+test_crear_antibiotico (test.test_productos.TestAntibiotico.test_crear_antibiotico) ... ok
+test_dosis_en_los_limites (test.test_productos.TestAntibiotico.test_dosis_en_los_limites) ... ok
+test_dosis_mayor_a_600 (test.test_productos.TestAntibiotico.test_dosis_mayor_a_600) ... ok
+test_dosis_menor_a_400 (test.test_productos.TestAntibiotico.test_dosis_menor_a_400) ... ok
+test_herencia_antibiotico (test.test_productos.TestAntibiotico.test_herencia_antibiotico) ... ok
+test_nombre_obligatorio (test.test_productos.TestAntibiotico.test_nombre_obligatorio) ... ok
+test_precio_obligatorio (test.test_productos.TestAntibiotico.test_precio_obligatorio) ... ok
+test_tipo_animal_invalido (test.test_productos.TestAntibiotico.test_tipo_animal_invalido) ... ok
+test_tipo_animal_normaliza_mayusculas (test.test_productos.TestAntibiotico.test_tipo_animal_normaliza_mayusculas) ... ok
+test_crear_control_fertilizantes (test.test_productos.TestControlFertilizantes.test_crear_control_fertilizantes) ... ok
+test_fecha_ultima_aplicacion_obligatoria (test.test_productos.TestControlFertilizantes.test_fecha_ultima_aplicacion_obligatoria) ... ok
+test_frecuencia_aplicacion_obligatoria (test.test_productos.TestControlFertilizantes.test_frecuencia_aplicacion_obligatoria) ... ok
+test_herencia_control_fertilizantes (test.test_productos.TestControlFertilizantes.test_herencia_control_fertilizantes) ... ok
+test_valor_obligatorio (test.test_productos.TestControlFertilizantes.test_valor_obligatorio) ... ok
+test_crear_control_plagas (test.test_productos.TestControlPlagas.test_crear_control_plagas) ... ok
+test_herencia_control_plagas (test.test_productos.TestControlPlagas.test_herencia_control_plagas) ... ok
+test_periodo_carencia_negativo (test.test_productos.TestControlPlagas.test_periodo_carencia_negativo) ... ok
+test_periodo_carencia_obligatorio (test.test_productos.TestControlPlagas.test_periodo_carencia_obligatorio) ... ok
+test_registro_ica_obligatorio (test.test_productos.TestControlPlagas.test_registro_ica_obligatorio) ... ok
+test_producto_es_abstracto (test.test_productos.TestProductoAbstracto.test_producto_es_abstracto) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.002s
+
+OK

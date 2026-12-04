@@ -1,0 +1,257 @@
+% --------------------------------------------------------------
+% This is all preamble stuff that you don't have to worry about.
+% Head down to where it says "Start here"
+% --------------------------------------------------------------
+ 
+\documentclass[12pt]{article}
+ 
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[spanish]{babel} %Castellanización
+\usepackage[T1]{fontenc} %escribe lo del teclado
+\usepackage[utf8]{inputenc} %Reconoce algunos símbolos
+\usepackage{lmodern} %optimiza algunas fuentes
+\usepackage{graphicx}
+\graphicspath{ {images/} }
+\usepackage{hyperref} % Uso de links
+\usepackage[most]{tcolorbox}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Pregunta]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\newenvironment{solution}{\begin{proof}[Solución]}{\end{proof}} %It just adds Proof in italics at the beginning of the text given as argument and a white square (Q.E.D. symbol, also known as a tombstone) at the end of it.
+\renewcommand{\qedsymbol}{} % To hide the Q.E.D. symbol altogether, redefine it to be blank:
+
+
+
+
+
+
+%--------------------PARAMETRIZA APARIENCIA DE CODIGO FUENTE ------------------------------------
+\usepackage{listings}
+\usepackage{xcolor}
+%New colors defined below
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+%Code listing style named "mystyle"
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},   commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=true,         
+  breaklines=true,                 
+  captionpos=b,                    
+  keepspaces=true,                 
+  numbers=left,                    
+  numbersep=5pt,                  
+  showspaces=false,                
+  showstringspaces=false,
+  showtabs=false,                  
+  tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+%------------------------------------------------------------------------------------------------
+
+\usepackage{tcolorbox}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    %filecolor=blue,      
+    urlcolor=blue,
+}
+ 
+ 
+\begin{document}
+ 
+% --------------------------------------------------------------
+%                         Start here
+% --------------------------------------------------------------
+ 
+\title{Programación Orientado a Objetos (Herencia y Relaciones)}
+\author{PAREJAS Nombre Alumnos\\ %replace with your name
+Docente: Alejandro Rodas Vásquez\\
+Universidad Tecnológica de Pereira}
+
+\maketitle
+
+\section*{Introducción}
+Una de las claves para realizar este proyecto es aplicar el concepto de modularidad en la construcción de la Arquitectura de Software que soporta la aplicación.
+
+La solución se implementó en \textbf{Python 3} usando el paquete estándar \texttt{unittest} para las pruebas. El código fuente está organizado en dos componentes: \texttt{modelo} (clases del dominio, una por archivo, bajo el \textit{namespace} \texttt{modelo}) y \texttt{test} (pruebas unitarias).
+
+\subsection*{Decisiones de diseño}
+\begin{itemize}
+    \item Se creó la clase abstracta \texttt{Producto} (nombre y valor) como superclase común de \texttt{ProductoControl} y \texttt{Antibiotico}. Así una \texttt{Factura} puede contener cualquier tipo de producto (polimorfismo).
+    \item \texttt{ControlPlagas} y \texttt{ControlFertilizantes} heredan de \texttt{ProductoControl}.
+    \item \texttt{Factura} agrega \texttt{1..*} productos y calcula su \texttt{valor\_total} como la suma de sus valores.
+    \item \texttt{Cliente} tiene un historial de \texttt{0..*} facturas.
+    \item Todos los atributos son obligatorios: los constructores lanzan \texttt{ValueError} si faltan o son inválidos (por ejemplo, una dosis fuera de 400--600\,Kg o un tipo de animal distinto de Bovinos, Caprinos o Porcinos).
+\end{itemize}
+
+
+
+
+
+
+
+
+%------------------------------------
+\section{Requerimientos Funcionales}
+\label{requerimientos_funcionales}
+Usted ha sido contratado para realizar un sistema de facturación para una tienda agrícola. Donde cada factura (o Pedido) está compuesto de los productos que serán comprados.\\
+
+Esta tienda solamente maneja Productos de Control (Fertilizantes y Controles de plagas) y medicina para animales de granja, precisamente antibióticos.\\
+
+Los Productos de Control tendrán como características un registro ICA, el nombre del producto y la frecuencia de aplicación (es decir, cada cuanto periodo se aplica el producto.  Cada 15 días, cada 30 días, etc) así como también el valor del producto.  Tenga en cuenta que el Control de Plagas y el Control de Fertilizantes son \textit{un tipo de }Productos de Control, donde el primero tiene como característica un periodo de carencia (es el tiempo legalmente establecido, expresado usualmente en número de días que debe transcurrir entre la última aplicación de un fitosanitario y la cosecha) y el segundo la fecha de la última aplicación de este Producto.\\
+
+Por otro lado, en la tienda se venden antibióticos para bovinos y porcinos donde las características de este producto son: nombre del producto, dosis (entre 400Kg y 600Kg), tipo de animal al que se le puede aplicar (Bovinos, caprinos o porcinos) y precio.\\
+
+Tenga en cuenta que al ser una tienda agrícola los Clientes (con atributos nombre y cédula) son habituales por lo tanto el mismo cliente puede tener dentro de su historial de compras, muchas Pedidos (o Facturas) asociadas. Una Factura como tal debe tener fecha en que se realizó la factura y el valor total de la compra.
+
+\begin{tcolorbox}
+Tenga en cuenta que todos los atributos de las clases son \textit{obligatorios}. Con esta información puede diseñar los \textit{casos de prueba}.
+\end{tcolorbox}
+
+
+
+
+
+
+
+\section{Requerimientos de la Arquitectura de Software}
+
+
+
+Esta aplicación debe de ser construida bajo los siguientes parámetros arquitectónicos:
+
+\begin{enumerate}
+    \item Los  componentes para separar responsabilidades (Modelo, Test).
+    \item Utilicen el concepto  de \textit{Módulos y NameSpace}.
+    \item Cada \textit{Clase} debe de estar en un archivo separado dentro del \textit{Componente} de \textit{Modelo}.
+\end{enumerate}
+
+  
+
+
+
+\section{¿Cómo realizo la entrega?}
+
+\begin{enumerate}
+    \item Usted debe de entregar el código fuente en su repositorio de \textit{github}. 
+    
+    \item Pantallazos donde se corrobore que las pruebas unitarias han pasado.
+
+    \item Pantallazos donde se corrobore el uso del \textbf{debug}. En estas imagenes de debe de observar la composición del objeto. Es decir, se envidencia que el objeto $x$ tiene \textit{asociado n insntacias} del objeto $y$. Lo mismo con la herencia.
+    
+    \item Realizar el Diagrama de Clases y Diagrama de Componentes.
+\end{enumerate}
+
+
+
+\section{Evidencias}
+
+\subsection{Diagrama de Clases}
+\begin{center}
+\includegraphics[width=\textwidth]{diagrama_clases.png}
+\end{center}
+Las flechas con punta triangular vacía representan herencia. La agregación (rombo vacío) indica que una \texttt{Factura} contiene uno o más \texttt{Producto}; la composición (rombo lleno) indica que el \texttt{Cliente} tiene su historial de facturas.
+
+\subsection{Diagrama de Componentes}
+\begin{center}
+\includegraphics[width=\textwidth]{diagrama_componentes.png}
+\end{center}
+El componente \texttt{test} y el script \texttt{main.py} solo dependen de la interfaz pública del paquete \texttt{modelo} (su \texttt{\_\_init\_\_.py}).
+
+
+\subsection{Pantallazos Pruebas Unitarias}
+Comando ejecutado desde la carpeta del proyecto:
+\begin{lstlisting}[language=bash,numbers=none]
+python -m unittest discover -s test -t . -v
+\end{lstlisting}
+
+% TODO: reemplazar por su propio pantallazo (guárdelo en images/pruebas.png)
+% \begin{center}\includegraphics[width=\textwidth]{pruebas.png}\end{center}
+
+Salida obtenida:
+\begin{lstlisting}[numbers=none,basicstyle=\ttfamily\scriptsize]
+test_agregar_objeto_que_no_es_factura (test.test_factura_cliente.TestCliente.test_agregar_objeto_que_no_es_factura) ... ok
+test_cliente_con_muchas_facturas (test.test_factura_cliente.TestCliente.test_cliente_con_muchas_facturas) ... ok
+test_cliente_sin_cedula (test.test_factura_cliente.TestCliente.test_cliente_sin_cedula) ... ok
+test_cliente_sin_nombre (test.test_factura_cliente.TestCliente.test_cliente_sin_nombre) ... ok
+test_crear_cliente (test.test_factura_cliente.TestCliente.test_crear_cliente) ... ok
+test_total_compras_cliente (test.test_factura_cliente.TestCliente.test_total_compras_cliente) ... ok
+test_agregar_objeto_que_no_es_producto (test.test_factura_cliente.TestFactura.test_agregar_objeto_que_no_es_producto) ... ok
+test_agregar_producto_actualiza_total (test.test_factura_cliente.TestFactura.test_agregar_producto_actualiza_total) ... ok
+test_crear_factura (test.test_factura_cliente.TestFactura.test_crear_factura) ... ok
+test_factura_sin_fecha (test.test_factura_cliente.TestFactura.test_factura_sin_fecha) ... ok
+test_factura_sin_productos (test.test_factura_cliente.TestFactura.test_factura_sin_productos) ... ok
+test_valor_total (test.test_factura_cliente.TestFactura.test_valor_total) ... ok
+test_crear_antibiotico (test.test_productos.TestAntibiotico.test_crear_antibiotico) ... ok
+test_dosis_en_los_limites (test.test_productos.TestAntibiotico.test_dosis_en_los_limites) ... ok
+test_dosis_mayor_a_600 (test.test_productos.TestAntibiotico.test_dosis_mayor_a_600) ... ok
+test_dosis_menor_a_400 (test.test_productos.TestAntibiotico.test_dosis_menor_a_400) ... ok
+test_herencia_antibiotico (test.test_productos.TestAntibiotico.test_herencia_antibiotico) ... ok
+test_nombre_obligatorio (test.test_productos.TestAntibiotico.test_nombre_obligatorio) ... ok
+test_precio_obligatorio (test.test_productos.TestAntibiotico.test_precio_obligatorio) ... ok
+test_tipo_animal_invalido (test.test_productos.TestAntibiotico.test_tipo_animal_invalido) ... ok
+test_tipo_animal_normaliza_mayusculas (test.test_productos.TestAntibiotico.test_tipo_animal_normaliza_mayusculas) ... ok
+test_crear_control_fertilizantes (test.test_productos.TestControlFertilizantes.test_crear_control_fertilizantes) ... ok
+test_fecha_ultima_aplicacion_obligatoria (test.test_productos.TestControlFertilizantes.test_fecha_ultima_aplicacion_obligatoria) ... ok
+test_frecuencia_aplicacion_obligatoria (test.test_productos.TestControlFertilizantes.test_frecuencia_aplicacion_obligatoria) ... ok
+test_herencia_control_fertilizantes (test.test_productos.TestControlFertilizantes.test_herencia_control_fertilizantes) ... ok
+test_valor_obligatorio (test.test_productos.TestControlFertilizantes.test_valor_obligatorio) ... ok
+test_crear_control_plagas (test.test_productos.TestControlPlagas.test_crear_control_plagas) ... ok
+test_herencia_control_plagas (test.test_productos.TestControlPlagas.test_herencia_control_plagas) ... ok
+test_periodo_carencia_negativo (test.test_productos.TestControlPlagas.test_periodo_carencia_negativo) ... ok
+test_periodo_carencia_obligatorio (test.test_productos.TestControlPlagas.test_periodo_carencia_obligatorio) ... ok
+test_registro_ica_obligatorio (test.test_productos.TestControlPlagas.test_registro_ica_obligatorio) ... ok
+test_producto_es_abstracto (test.test_productos.TestProductoAbstracto.test_producto_es_abstracto) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.002s
+
+OK
+\end{lstlisting}
+
+\subsection{Pantallazos Debug}
+Se ejecutó \texttt{main.py} en modo \textit{Debug} con un punto de interrupción en la línea \texttt{print(cliente)}.
+
+\paragraph{Asociación.} En el panel de variables se observa que el objeto \texttt{cliente} tiene asociadas 3 instancias de \texttt{Factura}, y que cada factura contiene sus instancias de \texttt{Producto}.
+
+% TODO: insertar pantallazo (images/debug_asociacion.png)
+% \begin{center}\includegraphics[width=\textwidth]{debug_asociacion.png}\end{center}
+\fbox{\parbox{0.95\textwidth}{\centering\vspace{2cm}PANTALLAZO: cliente $\rightarrow$ facturas $\rightarrow$ productos\vspace{2cm}}}
+
+\paragraph{Herencia.} Al desplegar un objeto \texttt{ControlPlagas} se ven tanto su atributo propio (\texttt{periodo\_carencia}) como los heredados de \texttt{ProductoControl} (\texttt{registro\_ica}, \texttt{frecuencia\_aplicacion}) y de \texttt{Producto} (\texttt{nombre}, \texttt{valor}).
+
+% TODO: insertar pantallazo (images/debug_herencia.png)
+% \begin{center}\includegraphics[width=\textwidth]{debug_herencia.png}\end{center}
+\fbox{\parbox{0.95\textwidth}{\centering\vspace{2cm}PANTALLAZO: atributos heredados de un ControlPlagas\vspace{2cm}}}
+
+
+\end{document}
