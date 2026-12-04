@@ -93,7 +93,7 @@
 % --------------------------------------------------------------
  
 \title{Programación Orientado a Objetos (Herencia y Relaciones)}
-\author{PAREJAS Nombre Alumnos\\ %replace with your name
+\author{Ximena Orbes Arias\\ %replace with your name
 Docente: Alejandro Rodas Vásquez\\
 Universidad Tecnológica de Pereira}
 
@@ -194,8 +194,9 @@ Comando ejecutado desde la carpeta del proyecto:
 python -m unittest discover -s test -t . -v
 \end{lstlisting}
 
-% TODO: reemplazar por su propio pantallazo (guárdelo en images/pruebas.png)
-% \begin{center}\includegraphics[width=\textwidth]{pruebas.png}\end{center}
+\begin{center}
+\includegraphics[width=\textwidth]{pruebas.png}
+\end{center}
 
 Salida obtenida:
 \begin{lstlisting}[numbers=none,basicstyle=\ttfamily\scriptsize]
@@ -243,15 +244,14 @@ Se ejecutó \texttt{main.py} en modo \textit{Debug} con un punto de interrupció
 
 \paragraph{Asociación.} En el panel de variables se observa que el objeto \texttt{cliente} tiene asociadas 3 instancias de \texttt{Factura}, y que cada factura contiene sus instancias de \texttt{Producto}.
 
-% TODO: insertar pantallazo (images/debug_asociacion.png)
-% \begin{center}\includegraphics[width=\textwidth]{debug_asociacion.png}\end{center}
-\fbox{\parbox{0.95\textwidth}{\centering\vspace{2cm}PANTALLAZO: cliente $\rightarrow$ facturas $\rightarrow$ productos\vspace{2cm}}}
+\begin{center}
+\includegraphics[width=\textwidth]{debug_asociacion.png}
+\end{center}
 
-\paragraph{Herencia.} Al desplegar un objeto \texttt{ControlPlagas} se ven tanto su atributo propio (\texttt{periodo\_carencia}) como los heredados de \texttt{ProductoControl} (\texttt{registro\_ica}, \texttt{frecuencia\_aplicacion}) y de \texttt{Producto} (\texttt{nombre}, \texttt{valor}).
+\paragraph{Herencia.} Al desplegar el objeto \texttt{plaga} (de tipo \texttt{ControlPlagas}) se ven su atributo propio (\texttt{periodo\_carencia}) y los heredados de \texttt{ProductoControl} (\texttt{registro\_ica}, \texttt{frecuencia\_aplicacion}) y de \texttt{Producto} (\texttt{nombre}, \texttt{valor}). En el panel \textit{Watch} se muestra la cadena de herencia completa con \texttt{\_\_mro\_\_}.
 
-% TODO: insertar pantallazo (images/debug_herencia.png)
-% \begin{center}\includegraphics[width=\textwidth]{debug_herencia.png}\end{center}
-\fbox{\parbox{0.95\textwidth}{\centering\vspace{2cm}PANTALLAZO: atributos heredados de un ControlPlagas\vspace{2cm}}}
-
+\begin{center}
+\includegraphics[width=\textwidth]{debug_herencia.png}
+\end{center}
 
 \end{document}
